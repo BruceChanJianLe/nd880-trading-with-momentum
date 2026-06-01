@@ -1,5 +1,20 @@
 # Trading with Momentum
 
-> In this project, you will learn to implement a trading strategy on your own, and test to see if it has the potential to be profitable. You will be supplied with a universe of stocks and time range. You will also be provided with a textual description of how to generate a trading signal based on a momentum indicator. You will then compute the signal for the time range given and apply it to the dataset to produce projected returns. Finally, you will perform a statistical test on the mean of the returns to conclude if there is alpha in the signal. For the dataset, we'll be using the end of day from Quotemedia.
->
-> 
+This project implements a momentum-based trading strategy on S&P 500 stocks using end-of-day price data from Quotemedia.
+
+## Overview
+
+The strategy ranks stocks each month by their previous month's returns, goes long on the top 50 performers, and shorts the bottom 50. The goal is to determine whether this momentum signal generates statistically significant positive returns.
+
+## Pipeline
+
+1. **Resample prices** — Convert daily adjusted closing prices to month-end prices.
+2. **Compute log returns** — Calculate `log(P_t) - log(P_{t-1})` for each stock.
+3. **Shift returns** — Align previous-month and lookahead-month returns for signal generation and evaluation.
+4. **Generate trading signal** — Identify the top and bottom `n` stocks by prior-month return.
+5. **Compute portfolio returns** — Average the lookahead returns across long and short positions (equal-weighted).
+6. **Statistical test** — Run a one-sided t-test against the null hypothesis that mean return is zero (α = 0.05).
+
+## Result
+
+The strategy yielded an annualized return of `~3.9%`, with a t-value of `1.476` and a p-value of `0.073.` Since `p` > `0.05`, we fail to reject the null hypothesis — the signal does not show statistically significant alpha at this confidence level.
